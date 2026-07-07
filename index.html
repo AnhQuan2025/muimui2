@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới Trần Tân Mùi & Nguyễn Thị Hồng Thắm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .gold-gradient { background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%); }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <header class="relative h-screen flex flex-col items-center justify-center text-center p-6 bg-stone-900">
+        <div class="absolute inset-0 opacity-40 bg-cover bg-center" style="background-image: url('https://placehold.co/1920x1080/4a4a4a/ffffff?text=Wedding+Photo');"></div>
+        <div class="relative z-10 text-white">
+            <p class="uppercase tracking-widest text-sm mb-4">Trân trọng báo tin lễ thành hôn</p>
+            <h1 class="text-5xl md:text-7xl mb-4 italic">Trần Tân Mùi</h1>
+            <p class="text-2xl">&</p>
+            <h1 class="text-5xl md:text-7xl mt-4 italic">Nguyễn Thị Hồng Thắm</h1>
+            <div id="countdown" class="mt-8 flex justify-center gap-4 text-center">
+                <!-- Countdown timer inserted via JS -->
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+        <section class="grid md:grid-cols-2 gap-8 mb-16">
+            <div class="p-6 border border-stone-200 rounded-2xl bg-white shadow-sm">
+                <h2 class="text-2xl font-bold text-amber-700 mb-4 text-center">Nhà Trai</h2>
+                <p class="text-center font-semibold">Ông: Trần Ngào<br>Bà: Trương Thị Chanh</p>
+                <p class="text-sm text-stone-500 mt-2 text-center">Hiền Hòa, Vinh Lộc, TP. Huế</p>
+            </div>
+            <div class="p-6 border border-stone-200 rounded-2xl bg-white shadow-sm">
+                <h2 class="text-2xl font-bold text-amber-700 mb-4 text-center">Nhà Gái</h2>
+                <p class="text-center font-semibold">Ông: Nguyễn Phúc<br>Bà: Nguyễn Thị Màng</p>
+                <p class="text-sm text-stone-500 mt-2 text-center">Cai Đáng, Vinh Lộc, TP. Huế</p>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-amber-600">
+                <h3 class="text-xl font-bold mb-4">📅 Lễ Vu Quy</h3>
+                <p><strong>Ngày:</strong> 25/11/2026 (17/10 Bính Ngọ)</p>
+                <p><strong>Giờ:</strong> 07:00 tại tư gia</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-amber-600">
+                <h3 class="text-xl font-bold mb-4">💍 Lễ Thành Hôn</h3>
+                <p><strong>Ngày:</strong> 26/11/2026 (12/10 Bính Ngọ)</p>
+                <p><strong>Giờ:</strong> 07:00 tại tư gia</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-amber-600">
+                <h3 class="text-xl font-bold mb-4">🥂 Tiệc Chung Vui</h3>
+                <p><strong>Thời gian:</strong> 25/11/2026 (17/10 Bính Ngọ) - 14:00, Thứ Tư</p>
+                <p><strong>Địa điểm:</strong> Tư Gia Nhà Trai - Hiền Hòa, Vinh Lộc, TP. Huế</p>
+            </div>
+        </section>
+
+        <section class="mt-16 text-center">
+            <h2 class="text-3xl mb-8">Ngày Chung Đôi</h2>
+            <div class="inline-block p-6 bg-white rounded-3xl shadow-xl">
+                <div class="grid grid-cols-7 gap-2 text-sm">
+                    <!-- Placeholder for calendar visual -->
+                    <span class="font-bold">25/11/2026</span>
+                    <span class="text-amber-600 font-bold">Lễ Vu Quy & Tiệc</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-16 bg-stone-900 text-white p-8 rounded-3xl text-center">
+            <h2 class="text-3xl mb-4 italic">Xác Nhận Tham Dự</h2>
+            <form id="rsvpForm" class="max-w-md mx-auto space-y-4">
+                <input type="text" placeholder="Họ và tên của bạn" class="w-full p-3 rounded-lg text-black" required>
+                <select class="w-full p-3 rounded-lg text-black">
+                    <option>Tôi sẽ tham dự</option>
+                    <option>Tôi không thể tham dự</option>
+                </select>
+                <button type="submit" class="w-full gold-gradient py-3 rounded-lg font-bold">Gửi xác nhận</button>
+            </form>
+            <p id="rsvpMessage" class="mt-4 hidden text-amber-400">Cảm ơn bạn đã xác nhận!</p>
+        </section>
+    </main>
+
+    <script>
+        // Set date to Nov 25, 2026, 14:00:00
+        const weddingDate = new Date("Nov 25, 2026 14:00:00").getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            
+            document.getElementById("countdown").innerHTML = `
+                <div class="bg-white/10 p-3 rounded-lg"><strong>${days}</strong><br>Ngày</div>
+                <div class="bg-white/10 p-3 rounded-lg"><strong>${hours}</strong><br>Giờ</div>
+                <div class="bg-white/10 p-3 rounded-lg"><strong>${minutes}</strong><br>Phút</div>
+            `;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // RSVP logic
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.classList.add('hidden');
+            document.getElementById('rsvpMessage').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
